@@ -1,0 +1,6 @@
+releases:
+  - name: web-app
+    namespace: default
+    chart: ./mychart
+    values:
+      - custom-values.yaml

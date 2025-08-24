@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pythonserver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pythonserver
+  template:
+    metadata:
+      labels:
+        app: pythonserver
+    spec:
+      containers:
+      - name: pythonserver
+        image: python_simple_server
+        ports:
+        - containerPort: 8000
+        imagePullPolicy: IfNotPresent # これをつけないと dockerhub から pull しようとしてしまう
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pythonserver-service
+spec:
+  selector:
+    app: pythonserver
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+  type: NodePort
